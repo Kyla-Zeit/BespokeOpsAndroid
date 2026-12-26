@@ -8,9 +8,9 @@ The prototype is built as a **native Java Android application** and includes a d
 
 ## Demo APK
 
-**[Download BespokeOps-demo-release.apk](https://github.com/Kyla-Zeit/BespokeOpsAndroid/raw/main/BespokeOps-demo-release.apk)**
+**[Download BespokeOps-demo-release.apk](https://github.com/Kyla-Zeit/BespokeOpsAndroid/releases/latest/download/BespokeOps-demo-release.apk)** (Android 8.0 / API 26 or newer)
 
-Install the APK on an Android phone or tablet, then open **Bespoke Ops**. Demo records are fictional and no production credentials or private client data are included.
+Download the APK on an Android phone or tablet, open it, and allow installation from your browser or file manager if Android asks — this is a debug-signed portfolio demo, not a Play Store build, so that prompt is expected. Then open **Bespoke Ops**. Demo records are fictional and no production credentials or private client data are included. The same APK is also kept in this repository root as a fallback.
 
 ## Product preview
 
@@ -47,7 +47,7 @@ Install the APK on an Android phone or tablet, then open **Bespoke Ops**. Demo r
 | UI | Programmatic Android Views and custom drawing |
 | Android target | API 35 |
 | Minimum Android | API 26 |
-| Demo distribution | Installable APK included in repository |
+| Demo distribution | Installable APK on GitHub Releases (also kept in the repository root) |
 | Workflow model | In-memory fictional brokerage records for demonstration |
 | AI layer | Human-reviewed prototype flow prepared for OpenAI or Claude integration |
 | Connected systems | CRM, Gmail, Google Sheets/Drive, Canva, n8n, Make, Zapier, Playwright concepts |
@@ -197,10 +197,10 @@ The Android project includes its Gradle wrapper.
 
 ```bash
 cd android
-./gradlew assembleDebug
+./gradlew assembleDemo
 ```
 
-The repository also contains a signed-with-debug-key **demo** build variant used for portfolio distribution.
+That produces the signed-with-debug-key **demo** APK used for portfolio distribution (`assembleDebug` also works for a plain debug build). You need JDK 17 and the Android SDK (API 35). GitHub Actions builds the demo APK on every push and pull request and publishes it to GitHub Releases from `main`, so the download above always matches the current code.
 
 ## Demo boundaries
 
